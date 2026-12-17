@@ -1,0 +1,29 @@
+// Tang Nano 4K (GW1NSR-LV4CQN48PC6/I5) -> GT-023R pads.
+//
+// Pin budget: the 4K exposes almost every package pin to camera/HDMI/JTAG/
+// flash, so the only free 3.3 V pins are the camera-side ones (41/42/43/44
+// are DVP_PCLK/HSYNC/VSYNC/CAM_SCL, bank 1 = 3.3 V). Bank 3 (IOB 13..23,39,40)
+// is 1.8 V and cannot drive the H-bridge inputs. HDMI pins are excluded per
+// the control memo (external pull-ups). See docs/rc-drive.md.
+IO_LOC  "clk" 45;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+IO_LOC  "led" 10;
+IO_PORT "led" IO_TYPE=LVCMOS33 DRIVE=8;
+
+IO_LOC  "f" 41;
+IO_PORT "f" IO_TYPE=LVCMOS33 DRIVE=8 PULL_MODE=DOWN;
+IO_LOC  "b" 42;
+IO_PORT "b" IO_TYPE=LVCMOS33 DRIVE=8 PULL_MODE=DOWN;
+IO_LOC  "l" 43;
+IO_PORT "l" IO_TYPE=LVCMOS33 DRIVE=8 PULL_MODE=DOWN;
+IO_LOC  "r" 44;
+IO_PORT "r" IO_TYPE=LVCMOS33 DRIVE=8 PULL_MODE=DOWN;
+
+// Pin 13 is the only pin with no board function, but it sits in bank 3
+// (VCCIO 1.8 V). It is driven here in the same 25 % duty test so one wiring
+// session answers whether a 1.8 V high is enough for the GT-023R inputs —
+// which decides whether the camera (which takes 41-44/46) can coexist with
+// four pad outputs.
+IO_LOC  "aux" 13;
+IO_PORT "aux" IO_TYPE=LVCMOS18 DRIVE=8 PULL_MODE=DOWN;

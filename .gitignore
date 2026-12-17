@@ -1,0 +1,8 @@
+# Gowin build artifacts
+fpga/*/impl/
+fpga/*/build.log
+fpga/*/*.gprj.user
+
+# macOS
+.DS_Store
+fpga/*/build.tcl
